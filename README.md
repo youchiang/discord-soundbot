@@ -10,6 +10,23 @@ Discord Soundbot
 
 </div>
 
+> **Fork Notice:** Based on [markokajzer/discord-soundbot](https://github.com/markokajzer/discord-soundbot) (MIT License, Copyright © 2020 Marko Kajzer, imported from commit `ed4a557`).
+>
+> ### Changes in This Fork
+> - **Unified `DATA_DIR` support** (`/app/data` in Docker): Fixes `lowdb` v7 `EBUSY` rename crashes on single-file `db.json` bind mounts and avoids shadowing `/app/config/locales`.
+> - **Atomic `config.json` writes**: Writes once synchronously after loading environment variables to prevent concurrent write corruption.
+> - **Replaced `ytdl-core` with `yt-dlp`**: Restores YouTube audio downloads, supports mobile YouTube URLs (`m.youtube.com` / `youtu.be`), and supports optional `cookies.txt` inside `DATA_DIR`.
+> - **Updated Docker / GCP setup**: Updated `Dockerfile`, `docker-compose.yml`, and `.env.example` for quick VM deployment.
+>
+> ### Quick Start (Docker Compose)
+> ```bash
+> cp .env.example .env          # fill CLIENT_ID and TOKEN
+> mkdir -p data && sudo chown -R 1000:1000 data
+> docker compose up -d --build
+> ```
+
+---
+
 A Soundboard Bot for Discord to play your favorite sounds or music. You can add and play sounds, ignore users, set an avatar and more!
 
 This is a *self-hosted* bot which means that you have to install and start the bot yourself. This is due to the bot being heavily involved with voice functionality. But don't sweat it! You can find a thorough installation and configuration guide in this README!
