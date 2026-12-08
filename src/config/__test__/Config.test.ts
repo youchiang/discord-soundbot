@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import Config from "../Config";
 
 jest.mock("node:fs");
@@ -41,10 +44,14 @@ describe("Default config", () => {
 });
 
 describe("Setting config from Environment Variables", () => {
-  const OLD_ENVIRONMENT_VARIABLES = process.env;
+  const OLD_ENVIRONMENT_VARIABLES = { ...process.env };
+
+  beforeEach(() => {
+    process.env = { ...OLD_ENVIRONMENT_VARIABLES };
+  });
 
   afterEach(() => {
-    process.env = OLD_ENVIRONMENT_VARIABLES;
+    process.env = { ...OLD_ENVIRONMENT_VARIABLES };
   });
 
   test("You can overwrite any string value from the environment", () => {
@@ -91,5 +98,37 @@ describe("Setting config from Environment Variables", () => {
 
     expect(testedConfig.acceptedExtensions).toEqual([".mp3", ".ogg", ".wav", ".mp4", ".flac"]);
     expect(testedConfig.elevatedRoles).toEqual(["admin", "test"]);
+  });
+
+  test("Writes config synchronously only once when multiple env vars are set", () => {
+    const writeFileSyncSpy = jest.spyOn(fs, "writeFileSync");
+    const renameSyncSpy = jest.spyOn(fs, "renameSync");
+
+    process.env.CLIENT_ID = "123456789";
+    process.env.TOKEN = "secret-token";
+    process.env.PREFIX = "?";
+
+    new Config();
+
+    expect(writeFileSyncSpy).toHaveBeenCalledTimes(1);
+    expect(renameSyncSpy).toHaveBeenCalledTimes(1);
+  });
+
+  test("Writes config into DATA_DIR when DATA_DIR is set", () => {
+    const writeFileSyncSpy = jest.spyOn(fs, "writeFileSync");
+    const renameSyncSpy = jest.spyOn(fs, "renameSync");
+
+    process.env.DATA_DIR = "/custom/data";
+    process.env.CLIENT_ID = "123456789";
+
+    new Config();
+
+    const expectedConfigPath = path.join("/custom/data", "config.json");
+    expect(writeFileSyncSpy).toHaveBeenCalledWith(
+      `${expectedConfigPath}.tmp`,
+      expect.any(String),
+      "utf8"
+    );
+    expect(renameSyncSpy).toHaveBeenCalledWith(`${expectedConfigPath}.tmp`, expectedConfigPath);
   });
 });

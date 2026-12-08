@@ -1,9 +1,16 @@
-version: '2'
 services:
   discord-soundbot:
     build: .
-    image: soundbot
+    image: discord-soundbot:local
+    container_name: discord-soundbot
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
     volumes:
-      - ./sounds:/app/sounds
-      - ./config/config.json:/app/config/config.json
-      - ./db.json:/app/db.json
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

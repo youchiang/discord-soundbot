@@ -46,10 +46,19 @@ RUN npm run build
 # release has the bare minimum to run the application
 FROM base AS release
 
+RUN apt-get -qq update && \
+    apt-get -yqq install --no-install-recommends python3 ca-certificates && \
+    rm -rf /var/lib/apt/lists/* && \
+    wget -qO /usr/local/bin/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp && \
+    chmod +x /usr/local/bin/yt-dlp
+
 COPY --from=build --chown=node:node /usr/local/bin/ffmpeg /usr/local/bin/ffmpeg
 COPY --from=build --chown=node:node /app .
 
+RUN mkdir -p /app/data && chown -R node:node /app/data
+
 USER node
 ENV NODE_ENV=production
+ENV DATA_DIR=/app/data
 ENTRYPOINT ["/tini", "--"]
 CMD ["npm", "run", "serve"]

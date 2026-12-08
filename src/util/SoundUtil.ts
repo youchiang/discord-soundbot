@@ -1,13 +1,19 @@
 import fs from "node:fs";
 
 import { config } from "./Container";
+import { getSoundFilePath, getSoundsDir } from "./paths";
 
 const getSoundsFromSoundFolder = () => {
-  const files = fs.readdirSync("sounds/");
+  try {
+    const files = fs.readdirSync(getSoundsDir());
 
-  return files.filter((sound) =>
-    config.acceptedExtensions.some((extension) => sound.endsWith(extension))
-  );
+    return files.filter((sound) =>
+      config.acceptedExtensions.some((extension) => sound.endsWith(extension))
+    );
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException)?.code === "ENOENT") return [];
+    throw error;
+  }
 };
 
 const getSoundWithExtension = (sound: string) => {
@@ -24,5 +30,6 @@ export const getExtensionForSound = (name: string) => {
 
   return sound.extension;
 };
-export const getPathForSound = (sound: string) => `sounds/${sound}.${getExtensionForSound(sound)}`;
+export const getPathForSound = (sound: string) =>
+  getSoundFilePath(`${sound}.${getExtensionForSound(sound)}`);
 export const existsSound = (name: string) => getSounds().includes(name);

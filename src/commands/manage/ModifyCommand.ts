@@ -5,6 +5,7 @@ import ffmpeg from "fluent-ffmpeg";
 import { FormatError } from "~/util/Errors";
 import getSecondsFromTime from "~/util/getSecondsFromTime";
 import localize from "~/util/i18n/localize";
+import { getSoundFilePath } from "~/util/paths";
 import { existsSound, getExtensionForSound } from "~/util/SoundUtil";
 
 import Command from "../Command";
@@ -100,10 +101,10 @@ export class ModifyCommand extends Command {
 
   private getFileNameFor(sound: string): FileInfo {
     const extension = getExtensionForSound(sound);
-    const currentFile = `./sounds/${sound}.${extension}`;
+    const currentFile = getSoundFilePath(`${sound}.${extension}`);
 
     const timestamp = Date.now();
-    const tempFile = `./sounds/${sound}-${timestamp}.${extension}`;
+    const tempFile = getSoundFilePath(`${sound}-${timestamp}.${extension}`);
 
     return { currentFile, tempFile };
   }

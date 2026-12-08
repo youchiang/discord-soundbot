@@ -5,6 +5,7 @@ import type { Attachment } from "discord.js";
 
 import { UnspecificError } from "~/util/Errors";
 import localize from "~/util/i18n/localize";
+import { getSoundFilePath, getSoundsDir } from "~/util/paths";
 
 import AttachmentValidator from "../validator/AttachmentValidator";
 import BaseDownloader from "./BaseDownloader";
@@ -41,7 +42,7 @@ export default class AttachmentDownloader extends BaseDownloader {
 
   private async fetchAndSaveSound(attachment: Attachment) {
     const response = await this.downloadFile(attachment.url);
-    this.saveResponseToFile(response, attachment.name.toLowerCase());
+    await this.saveResponseToFile(response, attachment.name.toLowerCase());
   }
 
   private downloadFile(url: string) {
@@ -53,6 +54,14 @@ export default class AttachmentDownloader extends BaseDownloader {
   private saveResponseToFile(response: IncomingMessage, filename: string) {
     if (response.statusCode !== 200) throw new UnspecificError();
 
-    response.pipe(fs.createWriteStream(`./sounds/${filename}`));
+    fs.mkdirSync(getSoundsDir(), { recursive: true });
+
+    return new Promise<void>((resolve, reject) => {
+      const fileStream = fs.createWriteStream(getSoundFilePath(filename));
+      response.on("error", reject);
+      fileStream.on("error", reject);
+      fileStream.on("finish", () => resolve());
+      response.pipe(fileStream);
+    });
   }
 }

@@ -1,5 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import { JSONFileSyncPreset } from "lowdb/node";
 
+import { getDbPath } from "~/util/paths";
 import type Sound from "./models/Sound";
 
 interface Schema {
@@ -16,6 +19,12 @@ const defaultData: Schema = {
   sounds: [],
 };
 
-const db = JSONFileSyncPreset<Schema>("db.json", defaultData);
+const dbPath = getDbPath();
+const dbDir = path.dirname(dbPath);
+if (dbDir !== ".") {
+  fs.mkdirSync(dbDir, { recursive: true });
+}
+
+const db = JSONFileSyncPreset<Schema>(dbPath, defaultData);
 
 export default db;

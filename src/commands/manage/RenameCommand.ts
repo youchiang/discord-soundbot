@@ -2,6 +2,7 @@ import fs from "node:fs";
 
 import * as soundsDb from "~/util/db/Sounds";
 import localize from "~/util/i18n/localize";
+import { getSoundFilePath } from "~/util/paths";
 import { getExtensionForSound, getSounds } from "~/util/SoundUtil";
 
 import Command from "../Command";
@@ -34,8 +35,8 @@ export class RenameCommand extends Command {
     }
 
     const extension = getExtensionForSound(oldName);
-    const oldFile = `sounds/${oldName}.${extension}`;
-    const newFile = `sounds/${newName}.${extension}`;
+    const oldFile = getSoundFilePath(`${oldName}.${extension}`);
+    const newFile = getSoundFilePath(`${newName}.${extension}`);
     fs.renameSync(oldFile, newFile);
     soundsDb.rename(oldName, newName);
 

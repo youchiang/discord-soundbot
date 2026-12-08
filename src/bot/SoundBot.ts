@@ -56,7 +56,7 @@ export default class SoundBot extends Client {
     this.on(Events.VoiceStateUpdate, this.onUserLeavesVoiceChannel);
     this.on(Events.VoiceStateUpdate, this.onUserJoinsVoiceChannel);
     this.on(Events.GuildCreate, this.onBotJoinsServer);
-    // this.on(Events.Error, (error) => console.log({ error }));
+    this.on(Events.Error, (error) => console.error("Discord client error:", error));
   }
 
   private onReady() {

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import camelCase from "lodash/camelCase";
 
+import { getConfigPath } from "~/util/paths";
+
 import type ConfigInterface from "./ConfigInterface";
 import type { ConfigValue } from "./ConfigInterface";
 import DEFAULT_CONFIG from "./DefaultConfig";
@@ -21,7 +23,9 @@ export default class Config implements ConfigInterface {
   public elevatedRoles!: string[];
   public channelWhitelist!: string[];
 
-  private readonly CONFIG_PATH = path.join(process.cwd(), "config", "config.json");
+  private get configPath(): string {
+    return getConfigPath();
+  }
   private readonly MODIFIABLE_FIELDS = [
     "language",
     "prefix",
@@ -49,7 +53,7 @@ export default class Config implements ConfigInterface {
     return this.MODIFIABLE_FIELDS.includes(field);
   }
 
-  public set(field: string, value: string[]): ConfigValue {
+  public set(field: string, value: string[], persist = true): ConfigValue {
     if (!this.JSON_KEYS.includes(field)) throw Error(`Unknown config option: ${field}`);
 
     let newValue: ConfigValue;
@@ -71,7 +75,7 @@ export default class Config implements ConfigInterface {
     }
 
     this[field] = newValue;
-    this.writeToConfig();
+    if (persist) this.writeToConfig();
 
     return newValue;
   }
@@ -84,7 +88,7 @@ export default class Config implements ConfigInterface {
 
   private initialize() {
     this.initializeDefaultConfig();
-    if (fs.existsSync(this.CONFIG_PATH)) {
+    if (fs.existsSync(this.configPath)) {
       this.initializeWithSavedConfig();
     }
 
@@ -96,29 +100,63 @@ export default class Config implements ConfigInterface {
   }
 
   private initializeWithSavedConfig() {
-    const savedConfig = require(this.CONFIG_PATH);
+    const raw = fs.readFileSync(this.configPath, "utf8");
+    if (!raw) return;
+
+    const savedConfig = JSON.parse(raw) as ConfigInterface;
     this.setFrom(savedConfig);
   }
 
   private initializeFromEnvironmentVariables() {
-    Object.keys(process.env)
-      .filter((envKey) => this.JSON_KEYS.includes(camelCase(envKey)))
-      .forEach((envKey) => {
-        // biome-ignore lint/style/noNonNullAssertion: already filtered above
-        let envValue = [process.env[envKey]!];
-        const configKey = camelCase(envKey);
+    const matchingEnvKeys = Object.keys(process.env).filter((envKey) =>
+      this.JSON_KEYS.includes(camelCase(envKey))
+    );
 
-        if (this.ARRAY_VALUES.includes(configKey)) {
-          envValue = envValue[0].split(",");
-        }
+    if (matchingEnvKeys.length === 0) return;
 
-        this.set(configKey, envValue);
-      });
+    matchingEnvKeys.forEach((envKey) => {
+      // biome-ignore lint/style/noNonNullAssertion: already filtered above
+      let envValue = [process.env[envKey]!];
+      const configKey = camelCase(envKey);
+
+      if (this.ARRAY_VALUES.includes(configKey)) {
+        envValue = envValue[0].split(",");
+      }
+
+      this.set(configKey, envValue, false);
+    });
+
+    this.writeToConfig();
   }
 
   private writeToConfig() {
-    fs.writeFile(this.CONFIG_PATH, JSON.stringify(this, this.JSON_KEYS, 2), (error) => {
-      if (error) console.error(error);
-    });
+    const targetPath = this.configPath;
+    const content = JSON.stringify(this, this.JSON_KEYS, 2);
+    const tmpPath = `${targetPath}.tmp`;
+
+    try {
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      fs.writeFileSync(tmpPath, content, "utf8");
+      fs.renameSync(tmpPath, targetPath);
+    } catch (error) {
+      try {
+        if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+      } catch {
+        // Ignore cleanup failure
+      }
+
+      const code = (error as NodeJS.ErrnoException)?.code;
+      if (code === "EBUSY" || code === "EXDEV") {
+        try {
+          fs.writeFileSync(targetPath, content, "utf8");
+          return;
+        } catch (fallbackError) {
+          console.error(fallbackError);
+          return;
+        }
+      }
+
+      console.error(error);
+    }
   }
 }

@@ -2,6 +2,9 @@
 
 import Container from "~/util/Container";
 import localize from "~/util/i18n/localize";
+import { ensureDataDirectories } from "~/util/paths";
+
+ensureDataDirectories();
 
 const { config, soundBot: bot } = Container;
 
