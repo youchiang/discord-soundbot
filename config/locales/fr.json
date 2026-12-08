@@ -1,0 +1,136 @@
+{
+  "commands": {
+    "add": {
+      "success": "{name} ajouté !"
+    },
+    "avatar": {
+      "errors": {
+        "noAvatar": "L'avatar n'a pas été défini. Essayez d'en ajouter un avec `{prefix}avatar` et une image !",
+        "tooFast": "Vous changer votre avatar trop rapidement. Réessayez dans quelques instants."
+      },
+      "url": "Avatar en place: {url}"
+    },
+    "config": {
+      "notFound": "Configuration n'a pas d'option `{field}` !",
+      "success": "`{field}` défini sur `{value}` !"
+    },
+    "ignore": {
+      "add": "L'utilisateur {user} est maintenant ignoré !",
+      "remove": "L'utilisateur {user} n'est plus ignoré !"
+    },
+    "lang": {
+      "success": "Langue changée en `{language}` !  {flag}",
+      "title": "Langues disponibles   💬",
+      "usage": "Utilisez **{command} <language>** pour en choisir une !\nExemple : **{command} Italian** ou **{command} nl**"
+    },
+    "modify": {
+      "error": "Une erreur s'est produite lors de la modification de `{modifier}` de {sound} !",
+      "notFound": "Modificateur introuvable : `{modifier}` !",
+      "success": "`{modifier}` de {sound} modifié avec succès !"
+    },
+    "remove": {
+      "notFound": "{sound} introuvable !",
+      "success": "{sound} supprimé !"
+    },
+    "rename": {
+      "notFound": "{oldName} introuvable !",
+      "success": "{oldName} a été renommé en {newName} !"
+    },
+    "search": {
+      "notFound": "Aucun son trouvé."
+    },
+    "sounds": {
+      "notFound": "Vous n'avez pas encore de sons ! Essayez d'en ajouter avec la commande {prefix}add."
+    },
+    "tag": {
+      "found": "Tags pour {sound}: [{tags}]",
+      "notFound": "{sound} introuvable !"
+    }
+  },
+  "errors": {
+    "format": {
+      "sound": "💥📛 Le nom de fichier ne doit contenir que des chiffres et des lettres !",
+      "time": "💥⌚ Le temps spécifié n'est pas au format [[hh:]mm:]ss[.xxx].",
+      "url": "💥🚋 L'URL n'est pas valide !"
+    },
+    "permissions": "J'ai besoin des permissions pour rejoindre le salon.",
+    "sounds": {
+      "exists": "{sound} existe déjà !"
+    },
+    "unauthorized": "Vous devez être administrateur ou avoir un rôle élevé pour exécuter cette commande",
+    "unspecific": "💥 Oups, une erreur s'est produite !",
+    "unknown_channel": "Ce salon n'est pas autorisé.\nVous pouvez interagir avec moi dans {channels}."
+  },
+  "help": {
+    "avatar": "Définir, afficher ou supprimer l'avatar",
+    "commands": "Afficher ce message",
+    "config": "Changer la configuration",
+    "entrance": {
+      "remove": "Supprime votre son d'entrée dans un salon",
+      "set": "Joue le son spécifié lorsque vous entrez dans un salon"
+    },
+    "exit": {
+      "remove": "Supprime votre son de sortie d'un salon",
+      "set": "Joue le son spécifié lorsque vous quittez un salon"
+    },
+    "headline": "Utilisez le préfixe `{prefix}` avec les commandes suivantes :",
+    "ignore": "Ignorer l'utilisateur spécifié",
+    "lastadded": "Affiche les sons ajoutés le plus récemment",
+    "mostplayed": "Affiche la liste des sons les plus joués",
+    "sounds": {
+      "add": "Ajouter le son joint (uploadé)",
+      "all": "Afficher la liste des sons disponibles",
+      "combo": "Jouer les sons successivement",
+      "download": "Envoyer le son spécifié dant la discussion",
+      "loop": "Répéter le son spécifié <count> fois ou en boucle infinie",
+      "next": "Interrompre le son en cours avec le son spécifié",
+      "play": "Jouer le son spécifié",
+      "random": "Jouer un son aléatoire",
+      "remove": "Supprimer le son spécifié",
+      "rename": "Renommer le son spécifié",
+      "skip": "Passer le son en cours de lecture",
+      "stop": "Arrêter la lecture et quitter le salon si configuré",
+      "leave": "Arrêter la lecture et quitter le salon",
+      "clear": "Vider la file d'attente, mais continuer la lecture du son actuel"
+    },
+    "tags": {
+      "add": "Ajouter un tag au son",
+      "all": "Affiche la liste de tous les sons avec des tags",
+      "clear": "Supprimer les tags du son spécifié",
+      "list": "Affiche la liste des tags associé au son spécifié",
+      "search": "Rechercher les sons qui ont le tags spécifié"
+    },
+    "unignore": "Arrêter d'ignorer l'utilisateur spéficié",
+    "welcome": "Afficher le message de bienvenue"
+  },
+  "helpers": {
+    "messageChunker": {
+      "page": "```Page {current} de {total}```"
+    },
+    "userFinder": {
+      "error": "Utilisateur introuvable sur ce serveur."
+    },
+    "voiceChannelFinder": {
+      "error": "Commencez par rejoindre un salon vocal !"
+    }
+  },
+  "language": {
+    "de": "Allemand",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "fr": "Français",
+    "hu": "Hongrois",
+    "it": "Italien",
+    "ja": "Japonais",
+    "nl": "Néerlandais",
+    "pt": "Portugais"
+  },
+  "url": "Utilisez le lien suivant pour inviter le bot sur votre serveur !\nhttps://discordapp.com/oauth2/authorize?client_id={clientId}&scope=bot",
+  "validation": {
+    "attachment": {
+      "extension": "Le fichier son doit être dans un des formats suivants : [{extensions}] !",
+      "size": "Le fichier est trop gros !"
+    }
+  },
+  "welcome": "**Merci de m'avoir ajouté !** 🔥\n- Mon préfixe est `{prefix}`. Voulez-vous le changer ? Vous pouvez trouver toutes les options de configuration ici : **<https://github.com/markokajzer/discord-soundbot/wiki/Configuration>**.\n- Vous pouvez afficher la liste des commandes avec : `{prefix}help.`\n- Pour commencer, ajoutez un son. Utilisez `{prefix}add` glissez-déposez un fichier son !\n- Besoin d'aide ? Rejoignez le serveur de support : **<https://discordapp.com/invite/JBw2BNx>**."
+}

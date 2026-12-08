@@ -1,0 +1,14 @@
+*
+
+!bin
+!lib
+!config/locales
+
+!sounds
+
+!src
+!types
+
+!package.json
+!package-lock.json
+!tsconfig.json

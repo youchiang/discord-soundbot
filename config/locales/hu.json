@@ -1,0 +1,136 @@
+{
+  "commands": {
+    "add": {
+      "success": "{name} hozzáadva!"
+    },
+    "avatar": {
+      "errors": {
+        "noAvatar": "Avatár nincs beállítva jelenleg. Próbálj beállítani egyet a `{prefix}avatar` paranccsal!",
+        "tooFast": "Túl gyorsan változtatot az avatárt. Próbáld meg késõbb."
+      },
+      "url": "Current avatar: {url}"
+    },
+    "config": {
+      "notFound": "A Config nem rendelkezik `{field}` opcióval!",
+      "success": "`{field}` beállítva `{value}`!"
+    },
+    "ignore": {
+      "add": "{user} Figyelmenkívülhagyása",
+      "remove": "{user} Nincs tovább figyelmenkívülhagyva!"
+    },
+    "lang": {
+      "success": "Nyelv megváltoztatva: `{language}`!  {flag}",
+      "title": "Elérhető nyelvek   💬",
+      "usage": "Írd: **{command} <nyelv>** a választáshoz!\nPélda: **{command} Hungarian** vagy **{command} hu**"
+    },
+    "modify": {
+      "error": "Hiba történt a(z) {sound} `{modifier}` módosítása közben!",
+      "notFound": "Nincs ilyen módosító: `{modifier}`!",
+      "success": "A(z) {sound} `{modifier}` sikeresen módosítva!"
+    },
+    "remove": {
+      "notFound": "{sound} nem taláható.",
+      "success": "{sound} törölve!"
+    },
+    "rename": {
+      "notFound": "{oldName} nem található.",
+      "success": "{oldName} átnevezve {newName}-re!"
+    },
+    "search": {
+      "notFound": "Nincsenek betöltve hangok."
+    },
+    "sounds": {
+      "notFound": "Még nem adtál fáljokat meg, viszont tudsz megadni {prefix}add paranccsal."
+    },
+    "tag": {
+      "found": "Megjegyzés {sound}: [{tags}]",
+      "notFound": "{sound} nem található!"
+    }
+  },
+  "errors": {
+    "format": {
+      "sound": "💥📛 A fájlnév csak betûket és számokat tartalmazhat!",
+      "time": "💥⌚ A megadott idő nem megfelelő formátumú: [[óó:]pp:]mm[.xxx].",
+      "url": "💥🚋 Érvénytelen URL!"
+    },
+    "permissions": "Engedélyre van szükségem a csatornához való csatlakozáshoz.",
+    "sounds": {
+      "exists": "{sound} már létezik!"
+    },
+    "unauthorized": "Adminisztrátornak kell lenned, vagy emelt szintû szerepkörrel kell rendelkezned a parancs végrehajtásához",
+    "unspecific": "💥 Valami hiba történt! Kérlek próbáld újra, vagy jelezd a bot készítőjének, mi történt.",
+    "unknown_channel": "Ez a csatorna nincs engedélyezve.\nA következő csatornákon tudsz velem kommunikálni: {channels}."
+  },
+  "help": {
+    "avatar": "Beállítani, mutatni vagy törölni az avatárt",
+    "commands": "Szöveg kimutatása",
+    "config": "Módosítsa a konfigurációt",
+    "entrance": {
+      "remove": "Belépési hang eltávolítása",
+      "set": "A megadott hang lejátszása, amikor csatlakozol egy csatornához"
+    },
+    "exit": {
+      "remove": "Kilépési hang eltávolítása",
+      "set": "A megadott hang lejátszása, amikor elhagyod a csatornát"
+    },
+    "headline": "Elõtag használata `{prefix}` a következõ parancsokkal:",
+    "ignore": "Tag figyelmenkívülhagyása",
+    "lastadded": "Legutóbb játszott hang",
+    "mostplayed": "Legtöbbes játszott hang",
+    "sounds": {
+      "add": "Szöveghez csatolt hang hozzáadása",
+      "all": "Elérhetõ hangok",
+      "combo": "Játsszon egymás után hangokat",
+      "download": "Hang elküldése",
+      "loop": "A megadott hang <count> alkalommal vagy végtelenül ismétlése",
+      "next": "A jelenleg játszott hang megszakítása a megadott hanggal",
+      "play": "Hang lejátszása",
+      "random": "Véletlen hang lejátszása",
+      "remove": "Hang eltávolítása",
+      "rename": "Hang átnevezése",
+      "skip": "A jelenleg játszott hang átugrása",
+      "stop": "Állítsd le a lejátszást és hagyd el a csatornát, ha be van állítva",
+      "leave": "Állítsd le a lejátszást és hagyd el a csatornát",
+      "clear": "Töröld a várakozólistát, de folytasd az aktuális hang lejátszását"
+    },
+    "tags": {
+      "add": "Megjegyzés adása a hangokhoz",
+      "all": "Hangok listája megjegyzésekkel",
+      "clear": "Megjegyzés törlése",
+      "list": "Megjegyzések listája a hangokról",
+      "search": "Hangok keresése megjegyzés szerint"
+    },
+    "unignore": "Tag figyelmenkívülhagyásának visszavonása",
+    "welcome": "Üdvözlõ üzenet megjelenítése"
+  },
+  "helpers": {
+    "messageChunker": {
+      "page": "```Oldal: {current}/{total}```"
+    },
+    "userFinder": {
+      "error": "Felhasználó nem található a szerveren."
+    },
+    "voiceChannelFinder": {
+      "error": "Lépj egy szobába elõször!"
+    }
+  },
+  "language": {
+    "de": "Német",
+    "en": "Angol",
+    "es": "Spanyol",
+    "fr": "Francia",
+    "hu": "Magyar",
+    "it": "Olasz",
+    "ja": "Japán",
+    "nl": "Holland",
+    "pt": "Portugál"
+  },
+  "url": "Használd a következõ linket a bot meghívására \nhttps://discordapp.com/oauth2/authorize?client_id={clientId}&scope=bot",
+  "validation": {
+    "attachment": {
+      "extension": "A hang egy elfogadott formátumba kell lennije: [{extensions}]!",
+      "size": "A fájl túl nagy!"
+    }
+  },
+  "welcome": "**Köszi szépen hogy ezt a botot használod**\n- A prefix amit használni fogsz az a `{prefix}`. Meg akarod változtatni? Itt találod az összes konfigurációs beállítást **<https://github.com/markokajzer/discord-soundbot/wiki/Configuration>**.\n- Lista az összes elérhetõ parancsról `{prefix}help.`\n- Kezdetbed próbálj meg feltölteni pár hangot. Így tudod `{prefix}add` és csatold a hangfáljt a szöveghez!\n- Kérdésed van? Csatlakozz Discord szerverünkhöz: **<https://discordapp.com/invite/JBw2BNx>**."
+}

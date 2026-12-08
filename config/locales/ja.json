@@ -1,0 +1,136 @@
+{
+  "commands": {
+    "add": {
+      "success": "{name} が追加されました。"
+    },
+    "avatar": {
+      "errors": {
+        "noAvatar": "アバターが設定されていません。`{prefix}avatar`をつけて画像ファイルを送信することで、アバターを変更することができます。",
+        "tooFast": "アバターの変更が早すぎます。あとでもう一度お試しください。"
+      },
+      "url": "現在のアバター: {url}"
+    },
+    "config": {
+      "notFound": "Config にはオプション `{field}` はありません。",
+      "success": "`{field}` は `{value}` に設定されています。"
+    },
+    "ignore": {
+      "add": "{user} からのコマンドを無視するように設定しました。",
+      "remove": "{user} からのコマンドを無視しないように設定しました。"
+    },
+    "lang": {
+      "success": "言語を `{language}` に変更しました！  {flag}",
+      "title": "利用可能な言語   💬",
+      "usage": "**{command} <language>** で言語を選択してください！\n例: **{command} Japanese** または **{command} ja**"
+    },
+    "modify": {
+      "error": "{sound} の `{modifier}` を変更中にエラーが発生しました！",
+      "notFound": "修飾子が見つかりません: `{modifier}`！",
+      "success": "{sound} の `{modifier}` を正常に変更しました！"
+    },
+    "remove": {
+      "notFound": "{sound} が見つかりませんでした。",
+      "success": "{sound} が削除されました。"
+    },
+    "rename": {
+      "notFound": "{oldName} が見つかりませんでした。",
+      "success": "{oldName} の名前が {newName} に変更されました。"
+    },
+    "search": {
+      "notFound": "音声が見つかりません。"
+    },
+    "sounds": {
+      "notFound": "音声が追加されていません。 {prefix}add コマンドを使って、音声ファイルを追加してください。"
+    },
+    "tag": {
+      "found": "{sound} のタグ: [{tags}]",
+      "notFound": "{sound} が見つかりませんでした。"
+    }
+  },
+  "errors": {
+    "format": {
+      "sound": "💥📛 ファイル名は半角英数字のみ使用できます！",
+      "time": "💥⌚ 指定された時間の形式が正しくありません。[[hh:]mm:]ss[.xxx] の形式で入力してください。",
+      "url": "💥🚋 URLは無効です。"
+    },
+    "permissions": "チャンネルに参加する権限がありません。",
+    "sounds": {
+      "exists": "{sound} はすでに存在しています。"
+    },
+    "unauthorized": "このコマンドを実行するには管理者権限または上位ロールが必要です",
+    "unspecific": "💥 エラーが発生しました。",
+    "unknown_channel": "このチャンネルは許可されていません。\n{channels} で操作してください。"
+  },
+  "help": {
+    "avatar": "Botのアイコンを設定、表示、または削除します",
+    "commands": "このメッセージを表示します",
+    "config": "構成を変更します",
+    "entrance": {
+      "remove": "入室サウンドを削除します",
+      "set": "チャンネルに入室した時に指定した音声を再生します"
+    },
+    "exit": {
+      "remove": "退室サウンドを削除します",
+      "set": "チャンネルから退室した時に指定した音声を再生します"
+    },
+    "headline": "`{prefix}`をコマンドの最初につけることで使用できます:",
+    "ignore": "指定したユーザーからのコマンドを無視するようにします",
+    "lastadded": "最後に追加された音声を表示します",
+    "mostplayed": "最も使われた音声を表示します",
+    "sounds": {
+      "add": "添付ファイルをBotに追加します",
+      "all": "追加されている音声の一覧を表示します",
+      "combo": "連続して音を鳴らす",
+      "download": "指定された音声のファイルを送信します",
+      "loop": "指定した音声を <count> 回または無限にループ再生します",
+      "next": "現在再生中の音声を中断して指定した音声を再生します",
+      "play": "指定された音声を再生します",
+      "random": "ランダムで音声を再生します",
+      "remove": "指定された音声を削除します",
+      "rename": "指定された音声の名前を変更します",
+      "skip": "現在再生中の音声をスキップします",
+      "stop": "再生を停止し、設定されていればチャンネルから退出します",
+      "leave": "再生を停止してチャンネルから退出します",
+      "clear": "キューをクリアしますが、現在再生中の音声は継続します"
+    },
+    "tags": {
+      "add": "音声にタグを追加します",
+      "all": "タグのついた音声の一覧を表示します",
+      "clear": "指定された音声のタグを全て削除します",
+      "list": "指定された音声のタグを表示します",
+      "search": "指定されたタグのついた音声の一覧を表示します"
+    },
+    "unignore": "指定したユーザーからのコマンドを無視しないようにします",
+    "welcome": "ウェルカムメッセージを表示する"
+  },
+  "helpers": {
+    "messageChunker": {
+      "page": "```{current} / {total} ページ```"
+    },
+    "userFinder": {
+      "error": "ユーザーが見つかりませんでした。"
+    },
+    "voiceChannelFinder": {
+      "error": "チャンネルに接続してください。"
+    }
+  },
+  "language": {
+    "de": "ドイツ語",
+    "en": "英語",
+    "es": "スペイン語",
+    "fr": "フランス語",
+    "hu": "ハンガリー語",
+    "it": "イタリア語",
+    "ja": "日本語",
+    "nl": "オランダ語",
+    "pt": "ポルトガル語"
+  },
+  "url": "Botを招待するには、以下のリンクを開いてください。\nhttps://discordapp.com/oauth2/authorize?client_id={clientId}&scope=bot",
+  "validation": {
+    "attachment": {
+      "extension": "音声ファイルの拡張子が対応していません。対応している拡張子は [{extensions}] です。",
+      "size": "ファイルが大きすぎます。"
+    }
+  },
+  "welcome": "**追加してくれてありがとうございます** 🙏\n- コマンドのプレフィックスは`{prefix}`です。 コンフィグを設定することで、プレフィックスを変更できます。コンフィグの設定はリンク先を参照してください: **<https://github.com/markokajzer/discord-soundbot/wiki/Configuration>**.\n- `{prefix}help`コマンドでコマンドの一覧を見ることができます。\n- 早速、音声を追加してみましょう。音声ファイルを`{prefix}add`というメッセージをつけて送信すると追加できます。\n- サポートが必要な場合は、公式サーバーに参加してください: **<https://discordapp.com/invite/JBw2BNx>**."
+}

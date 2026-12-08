@@ -1,0 +1,136 @@
+{
+  "commands": {
+    "add": {
+      "success": "¡{name} añadido!"
+    },
+    "avatar": {
+      "errors": {
+        "noAvatar": "No se ha establecido Avatar. Intenta agregando uno con `{prefix}avatar` y una imagen!",
+        "tooFast": "Estás cambiando tu avatar muy rápido. Inténtalo de nuevo mas tarde."
+      },
+      "url": "Avatar actual: {url}"
+    },
+    "config": {
+      "notFound": "Config no tiene la opción `{field}`!",
+      "success": "`{field}` ahora es `{value}`!"
+    },
+    "ignore": {
+      "add": "¡Ignorando {user}!",
+      "remove": "¡No se está ignorando mas a {user}!"
+    },
+    "lang": {
+      "success": "Se cambió el lenguaje a `{language}`!  {flag}",
+      "title": "Lenguajes disponibles   💬",
+      "usage": "Usa **{command} <language>** para seleccionar uno!\nEjemplo: **{command} Italian** o **{command} nl**"
+    },
+    "modify": {
+      "error": "Algo malo ocurrió cuando se cambiaba `{modifier}` de {sound}!",
+      "notFound": "No existe modificador: `{modifier}`!",
+      "success": "Se usó `{modifier}` exitosamente en {sound}!"
+    },
+    "remove": {
+      "notFound": "¡{sound} no encontrado!",
+      "success": "¡{sound} borrado!"
+    },
+    "rename": {
+      "notFound": "¡{oldName} no encontrado!",
+      "success": "¡{oldName} renombrado a {newName}!"
+    },
+    "search": {
+      "notFound": "No se encontraron sonidos."
+    },
+    "sounds": {
+      "notFound": "¡No tienes ningún sonido todavía! Intenta adjuntando uno con el comando `{prefix}add`."
+    },
+    "tag": {
+      "found": "Etiquetas para {sound}: [{tags}]",
+      "notFound": "¡{sound} no encontrado!"
+    }
+  },
+  "errors": {
+    "format": {
+      "sound": "💥📛 ¡El nombre del archivo debe ser sólo letras y números!",
+      "time": "💥⌚ El tiempo especificado no fue puesto en el siguiente formato: [[hh:]mm:]ss[.xxx].",
+      "url": "💥🚋 ¡Por favor especifica una URL válida de YouTube!"
+    },
+    "permissions": "Necesito permisos para unirme al canal.",
+    "sounds": {
+      "exists": "¡{sound} ya existe!"
+    },
+    "unauthorized": "Necesitas ser administrador o tener un rol elevado para ejecutar éste comando",
+    "unspecific": "💥 ¡Algo salió mal!, Por favor intenta de nuevo, o avisa al creador del bot lo que pasó",
+    "unknown_channel": "Este canal no está en la lista blanca.\nPuedes interactuar conmigo en {channels}."
+  },
+  "help": {
+    "avatar": "Establece, muestra o borra el avatar",
+    "commands": "Muestra éste mensaje",
+    "config": "Cambia la configuración",
+    "entrance": {
+      "remove": "Quitar sonido de entrada",
+      "set": "Reproduce el sonido especificado cuando te unes a un canal"
+    },
+    "exit": {
+      "remove": "Quitar sonido de salida",
+      "set": "Reproduce el sonido especificado cuando te desconectas de un canal"
+    },
+    "headline": "Use el prefijo `{prefix}` seguido de uno de los siguientes comandos:",
+    "ignore": "Ignora al usuario indicado",
+    "lastadded": "Muestra los últimos sonidos agregados",
+    "mostplayed": "Muestra los sonidos mas usados",
+    "sounds": {
+      "add": "Agrega el sonido adjunto",
+      "all": "Muestra todos los sonidos disponibles",
+      "combo": "Reproduce sonidos en sucesión",
+      "download": "Envía el sonido especificado al chat",
+      "loop": "Repite el sonido especificado <count> veces o infinitamente",
+      "next": "Interrumpe el sonido que se está reproduciendo especificando otro sonido",
+      "play": "Reproduce el sonido indicado",
+      "random": "Reproduce un sonido al azar",
+      "remove": "Borra el sonido indicado",
+      "rename": "Renombra el sonido indicado",
+      "skip": "Salta el sonido que se está reproduciendo",
+      "stop": "Detener la reproducción y salir del canal si está configurado",
+      "leave": "Detener la reproducción y salir del canal",
+      "clear": "Limpiar la cola de sonidos, pero continuar reproduciendo el sonido actual"
+    },
+    "tags": {
+      "add": "Agregar etiqueta (tag) a sonido",
+      "all": "Muestra todos los sonidos con etiquetas (tags)",
+      "clear": "Borra las etiquetas (tags) del sonido indicado",
+      "list": "Muestra las etiquetas (tags) del sonido indicado",
+      "search": "Busca sonidos con la etiqueta (tag) indicada"
+    },
+    "unignore": "Readmite al usuario indicado",
+    "welcome": "Muestra mensaje de bienvenida"
+  },
+  "helpers": {
+    "messageChunker": {
+      "page": "```Página {current} de {total}```"
+    },
+    "userFinder": {
+      "error": "Usuario no encontrado en éste servidor."
+    },
+    "voiceChannelFinder": {
+      "error": "¡Únete a un canal de voz primero!"
+    }
+  },
+  "language": {
+    "de": "Alemán",
+    "en": "Inglés",
+    "es": "Español",
+    "fr": "Francés",
+    "hu": "Húngaro",
+    "it": "Italiano",
+    "ja": "Japonés",
+    "nl": "Holandés",
+    "pt": "Portugués"
+  },
+  "url": "Use el siguiente enlace para invitar a unirse a tu servidor\nhttps://discordapp.com/oauth2/authorize?client_id={clientId}&scope=bot",
+  "validation": {
+    "attachment": {
+      "extension": "¡El sonido debe ser en un formato aceptado. [{extensions}]!",
+      "size": "¡El archivo es demasiado grande!"
+    }
+  },
+  "welcome": "**¡Gracias por agregarme!**  🔥\n- Mi prefijo es `{prefix}`. ¿Quieres cambiarlo? Aquí puedes ver todas las opciones de configuración: **<https://github.com/markokajzer/discord-soundbot/wiki/Configuration>**.\n- Puedes ver la lista de comandos con `{prefix}help.`\n- Comienza agregando un sonido. ¡Usa `{prefix}add` y arrastra un archivo de sonido!\n- ¿Necesitas más ayuda? Únete al servidor de soporte: **<https://discordapp.com/invite/JBw2BNx>**."
+}

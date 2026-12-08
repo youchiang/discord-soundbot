@@ -1,0 +1,77 @@
+{
+  "name": "discord-soundbot",
+  "version": "main",
+  "description": "A Soundboard for Discord",
+  "main": "dist/src/index.js",
+  "bin": {
+    "soundbot": "dist/bin/soundbot.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markokajzer/discord-soundbot"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "soundboard",
+    "voice",
+    "sounds",
+    "mp3",
+    "nodejs",
+    "typescript"
+  ],
+  "author": "Marko Kajzer <markokajzer91@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@discordjs/opus": "^0.10.0",
+    "@discordjs/voice": "^0.19.0",
+    "@snazzah/davey": "^0.1.8",
+    "discord.js": "^14.25.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "i18n": "^0.15.3",
+    "lodash": "4.17.21",
+    "lowdb": "^7.0.1",
+    "module-alias": "^2.2.3",
+    "ytdl-core": "^4.11.5"
+  },
+  "optionalDependencies": {
+    "bufferutil": "^4.0.9",
+    "libsodium-wrappers": "^0.7.15",
+    "zlib-sync": "^0.1.10"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@types/fluent-ffmpeg": "^2.1.28",
+    "@types/i18n": "^0.13.12",
+    "@types/jest": "^30.0.0",
+    "@types/lodash": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "jest": "^30.2.0",
+    "node-fetch": "^3.3.2",
+    "ts-jest": "^29.0.5",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "dev": "npm run build && node -r module-alias/register --trace-warnings dist/bin/soundbot.js",
+    "format": "npx @biomejs/biome format --write .",
+    "format:ci": "npx @biomejs/biome format .",
+    "lint": "npx @biomejs/biome lint --write .",
+    "lint:ci": "npx @biomejs/biome lint .",
+    "rebuild": "npm run clean && npm run build",
+    "release": "npm run rebuild && npm run lint && npm run format",
+    "serve": "node -r module-alias/register dist/bin/soundbot.js",
+    "start": "npm run build && npm run serve",
+    "test": "jest",
+    "translations:download": "ts-node lib/downloadTranslations.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "_moduleAliases": {
+    "~": "./dist/src"
+  }
+}

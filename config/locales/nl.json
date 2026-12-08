@@ -1,0 +1,136 @@
+{
+  "commands": {
+    "add": {
+      "success": "{name} toegevoegd!"
+    },
+    "avatar": {
+      "errors": {
+        "noAvatar": "Er is nog geen Avatar ingesteld. Probeer er eentje toe te voegen met `{prefix}avatar` en een afbeelding!",
+        "tooFast": "Je bent te snel met het vanderen van de Avatar. Probeer het later opnieuw."
+      },
+      "url": "Huidige avatar: {url}"
+    },
+    "config": {
+      "notFound": "Configuratie heeft geen optie voor `{field}`!",
+      "success": "`{field}` is ingesteld op `{value}`!"
+    },
+    "ignore": {
+      "add": "{user} wordt nu genegeerd!",
+      "remove": "Gestopt met het negeren van {user}!"
+    },
+    "lang": {
+      "success": "Taal gewijzigd naar `{language}`!  {flag}",
+      "title": "Beschikbare talen   💬",
+      "usage": "Zeg **{command} <language>** om er een te kiezen!\nVoorbeeld: **{command} Italian** of **{command} nl**"
+    },
+    "modify": {
+      "error": "Er ging iets mis bij het wijzigen van `{modifier}` van {sound}!",
+      "notFound": "Geen modifier gevonden: `{modifier}`!",
+      "success": "`{modifier}` van {sound} succesvol gewijzigd!"
+    },
+    "remove": {
+      "notFound": "{sound} niet gevonden!",
+      "success": "{sound} verwijderd!"
+    },
+    "rename": {
+      "notFound": "{oldName} niet gevonden!",
+      "success": "{oldName} hernoemd naar {newName}!"
+    },
+    "search": {
+      "notFound": "Geen geluiden gevonden."
+    },
+    "sounds": {
+      "notFound": "Je hebt nog geen geluiden ingesteld! Probeer er eentje toe te voegen met het {prefix}add commando."
+    },
+    "tag": {
+      "found": "Labels voor {sound}: [{tags}]",
+      "notFound": "{sound} niet gevonden!"
+    }
+  },
+  "errors": {
+    "format": {
+      "sound": "💥📛 Bestandsnaam mag alleen letters en cijfers bevatten!",
+      "time": "💥⌚ De opgegeven tijd is niet in het formaat [[uu:]mm:]ss[.xxx].",
+      "url": "💥🚋 URL is niet geldig!"
+    },
+    "permissions": "Ik heb toestemming nodig om het kanaal te joinen.",
+    "sounds": {
+      "exists": "{sound} bestaat al!"
+    },
+    "unauthorized": "Je moet een admin zijn of een verhoogde rol hebben om dit commando uit te voeren",
+    "unspecific": "💥 Er is iets mis gegaan!",
+    "unknown_channel": "Dit kanaal is niet toegestaan.\nJe kunt met me communiceren in {channels}."
+  },
+  "help": {
+    "avatar": "Zet, toon of verwijder de avatar",
+    "commands": "Toon dit bericht",
+    "config": "Verander de configuratie",
+    "entrance": {
+      "remove": "Verwijder inkomstgeluid",
+      "set": "Speel het opgegeven geluid af wanneer je een kanaal binnenkomt"
+    },
+    "exit": {
+      "remove": "Verwijder vertrekgeluid",
+      "set": "Speel het opgegeven geluid af wanneer je een kanaal verlaat"
+    },
+    "headline": "Begin je commando's met een `{prefix}` voor de volgende acties:",
+    "ignore": "Negeer een gebruiker",
+    "lastadded": "Toon nieuwste geluiden",
+    "mostplayed": "Toon meest gebruikte geluiden",
+    "sounds": {
+      "add": "Voeg een bijgevoegd geluid toe",
+      "all": "Toon beschikbare geluiden",
+      "combo": "Speel geluiden achter elkaar af",
+      "download": "Verstuur een geluid naar de chat",
+      "loop": "Herhaal het opgegeven geluid <count> keer of eindeloos",
+      "next": "Onderbreek het huidige geluid met het opgegeven geluid",
+      "play": "Speel een geluid af",
+      "random": "Speel een willekeurig geluid af",
+      "remove": "Verwijder een geluid",
+      "rename": "Hernoem een geluid",
+      "skip": "Sla het huidige geluid over",
+      "stop": "Stop met afspelen en verlaat het kanaal indien ingesteld",
+      "leave": "Stop met afspelen en verlaat het kanaal",
+      "clear": "Maak de wachtrij leeg, maar blijf het huidige geluid afspelen"
+    },
+    "tags": {
+      "add": "Voeg een label toe aan een geluid",
+      "all": "Toon een lijst van alle geluiden met labels",
+      "clear": "Verwijder alle labels van een geluid",
+      "list": "Toon een lijst van labels voor een geluid",
+      "search": "Zoek geluiden met een specifieke tag"
+    },
+    "unignore": "Deze gebruiker niet meer negeren",
+    "welcome": "Toon het welkomstbericht"
+  },
+  "helpers": {
+    "messageChunker": {
+      "page": "```Pagina {current} van {total}```"
+    },
+    "userFinder": {
+      "error": "Gebruiker niet gevonden op deze server."
+    },
+    "voiceChannelFinder": {
+      "error": "Je moet eerst een voice channel joinen!"
+    }
+  },
+  "language": {
+    "de": "Duits",
+    "en": "Engels",
+    "es": "Spaans",
+    "fr": "Frans",
+    "hu": "Hongaars",
+    "it": "Italiaans",
+    "ja": "Japans",
+    "nl": "Nederlands",
+    "pt": "Portugees"
+  },
+  "url": "Gebruik de volgende link om de bot te laten verbinden met je server!\nhttps://discordapp.com/oauth2/authorize?client_id={clientId}&scope=bot",
+  "validation": {
+    "attachment": {
+      "extension": "Geluidsbestand moet in een geaccepteerd formaat komen [{extensions}]!",
+      "size": "Bestand is te groot!"
+    }
+  },
+  "welcome": "**Bedankt dat je me hebt toegevoegd!** 🔥\n- Mijn commando's beginnen met een `{prefix}`. Wil je dit veranderen? Bekijk alle configuratie opties hier: **<https://github.com/markokajzer/discord-soundbot/wiki/Configuration>**.\n- Je kunt een lijst van beschikbare commando's tonen met `{prefix}help.`\n- Begin met het toevoegen van een geluid. Gebruik `{prefix}add` en sleep een geluidsbestand!\n- Meer hulp nodig? Kom op onze support server: **<https://discordapp.com/invite/JBw2BNx>**."
+}
